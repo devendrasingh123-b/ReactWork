@@ -1,0 +1,53 @@
+import React, { useState } from 'react';
+
+function TodoList() {
+  const [tasks, setTasks] = useState([]);
+  const [input, setInput] = useState('');
+
+  const addTask = () => {
+    setTasks([...tasks, { text: input, completed: false }]);
+    setInput('');
+  };
+
+  const toggleComplete = (index) => {
+    console.log(index)
+    const newTasks = [...tasks];
+    newTasks[index].completed = !newTasks[index].completed;
+    setTasks(newTasks);
+    console.log(newTasks)
+  };
+
+  const deleteTask = (index) => {
+    console.log(index)
+    const newTasks = tasks.filter((task, i) => i !== index );
+    setTasks(newTasks);
+  };
+
+  return (
+    <div>
+      <input
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+        placeholder="Add new task"
+      />
+      <button onClick={addTask}>Add Task</button>
+      <ul>
+        {tasks.map((task, i) => (
+          <li key={i}>
+            <span
+            style={{"color": (tasks[i].completed)?"green":"red"}}
+
+              onClick={() => toggleComplete(i)}
+
+            >
+              {task.text}
+            </span>
+            <button onClick={() => deleteTask(i)}>Delete</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default TodoList;

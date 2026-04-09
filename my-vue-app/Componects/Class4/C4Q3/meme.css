@@ -1,0 +1,43 @@
+/* main container */
+.container{
+
+width:90%;
+margin:auto;
+text-align:center;
+
+}
+
+/* grid layout for memes */
+
+.memeGrid{
+
+display:grid;
+
+/* 4 columns */
+grid-template-columns:repeat(4,1fr);
+
+gap:20px;
+
+margin-top:20px;
+
+}
+
+/* meme card */
+
+.card{
+
+border:1px solid gray;
+padding:10px;
+border-radius:10px;
+
+}
+
+/* meme image */
+
+.card img{
+
+width:100%;
+height:200px;
+object-fit:cover;
+
+}
